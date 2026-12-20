@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>How much did the stock selection matter? | Portfolio research</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f6f5;color:#142f40;font:16px/1.48 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1040px;margin:auto;padding:32px 24px}header{border-top:4px solid #146e69;padding-top:18px}
+small{font-weight:700;letter-spacing:.1em;color:#13605d}h1{font:normal clamp(30px,4vw,45px)/1.12 Georgia,serif;margin:14px 0}
+h2{font-size:20px;margin:0 0 4px}p{margin:5px 0 14px;color:#455c69}
+nav,section{display:flex;gap:18px;flex-wrap:wrap;margin:18px 0}label{font-weight:600;font-size:14px}
+select{background:white;color:inherit;border:1px solid #81929b;border-radius:5px;padding:7px;margin-left:6px;font:inherit;max-width:100%}
+article{flex:1 1 280px;background:white;border:1px solid #d5dfde;border-radius:9px;padding:20px;min-width:0}
+strong{display:block;font:normal 34px Georgia,serif;margin:4px 0}
+section.metrics article{flex:1 1 160px;padding:13px 18px}section.metrics article:last-child{background:#18384a;color:white}
+.row{display:grid;grid-template-columns:minmax(92px,1fr) 1.3fr 65px;gap:7px;align-items:center;margin:14px 0;font-size:14px}
+.row b{text-align:right}.track{height:13px;background:#eef2f3}.bar{height:100%;background:#367985}
+.neg{color:#a03e26}.pos{color:#10615e}.note{font-size:14px}summary{cursor:pointer;font-weight:650}
+@media(max-width:480px){main{padding:16px 12px}article{padding:14px}.row{font-size:13px}select{display:block;margin:5px 0}}
+</style>
+<main>
+<header><small>PORTFOLIO RESEARCH &nbsp; / &nbsp; NOV 2011 – NOV 2015</small>
+<h1>How much did the stock selection matter?</h1>
+<p>A five-stock portfolio ranked companies by earnings yield and improvement. Change the trading cost or price history to see how its lead over the S&amp;P 500 changes.</p></header>
+<nav aria-label="Model assumptions">
+<label>Trading cost per side <select id="fee"><option value="25">25 bp</option><option value="10">10 bp</option><option value="0">0 bp</option></select></label>
+<label>Return history <select id="source"><option value="primary">Digrin</option><option value="successor_sensitivity">ReturnsView</option></select></label>
+</nav>
+<div aria-live="polite">
+<section class="metrics"><article>Five stocks<strong id="net"></strong></article><article>S&amp;P 500 total return<strong id="index"></strong></article><article>Difference<strong id="gap"></strong></article></section>
+<section><article><h2>Change the portfolio</h2><p class="note">Cumulative USD return over four years</p><div id="bars"></div></article>
+<article><h2>Remove one issuer</h2><p class="note">Rerank the remaining 19 at each annual refresh.</p>
+<label>Exclude <select id="issuer"></select></label>
+<strong id="impact"></strong><p id="detail"></p><p id="count"></p></article></section></div>
+<details><summary>All issuer exclusions</summary><p>Difference from the index in percentage points</p><div id="all"></div></details>
+<hr><p class="note">Historical development sample. The roster depends on available histories. The benchmark uses rounded dividend-inclusive index observations. Costs apply to entry, drift-adjusted quarterly trades and exit. Taxes, FX and market impact are excluded. Both return histories cover the same events.</p>
+<noscript>Enable JavaScript locally to explore the embedded aggregate results.</noscript>
+</main>
+<script type="application/json" id="results">{"primary": {"0": {"benchmark": 81.688684, "rules": {"blend": 98.655093, "broad": 62.996886, "delayed": 81.244068, "latest": 71.164661, "average": 48.495704, "improvement": 69.749311, "equal": 65.731885}, "exclusions": {"AAPL": 0.042238, "BA": 16.966409, "CAT": 8.562561, "CVX": 17.990732, "GE": 7.924242, "IBM": 14.429088, "INTC": 18.55403, "JNJ": 12.445326, "JPM": -2.089682, "KO": 16.966409, "MCD": 18.917615, "MMM": 12.445326, "MSFT": 3.340264, "PFE": 1.136288, "PG": 13.018853, "T": 5.243029, "UTX": 14.352125, "VZ": 16.966409, "WFC": -14.244323, "XOM": 14.017523}}, "10": {"benchmark": 81.688684, "rules": {"blend": 97.270547, "broad": 62.088728, "delayed": 80.272886, "latest": 70.013755, "average": 47.806928, "improvement": 68.287276, "equal": 65.271946}, "exclusions": {"AAPL": -1.145789, "BA": 15.581863, "CAT": 7.313308, "CVX": 16.58004, "GE": 6.602716, "IBM": 13.100467, "INTC": 17.146361, "JNJ": 11.09229, "JPM": -3.344377, "KO": 15.581863, "MCD": 17.479201, "MMM": 11.09229, "MSFT": 2.070282, "PFE": -0.108483, "PG": 11.636059, "T": 3.967179, "UTX": 12.946447, "VZ": 15.581863, "WFC": -15.43124, "XOM": 12.631374}}, "25": {"benchmark": 81.688684, "rules": {"blend": 95.211805, "broad": 60.736235, "delayed": 78.825658, "latest": 68.301981, "average": 46.779766, "improvement": 66.117693, "equal": 64.584452}, "exclusions": {"AAPL": -2.913301, "BA": 13.523121, "CAT": 5.454794, "CVX": 14.48253, "GE": 4.637682, "IBM": 11.12454, "INTC": 15.053429, "JNJ": 9.080401, "JPM": -5.210209, "KO": 13.523121, "MCD": 15.341006, "MMM": 9.080401, "MSFT": 0.181515, "PFE": -1.959668, "PG": 9.580327, "T": 2.069818, "UTX": 10.856914, "VZ": 13.523121, "WFC": -17.195637, "XOM": 10.570502}}}, "successor_sensitivity": {"0": {"benchmark": 81.688684, "rules": {"blend": 98.77521, "broad": 62.856708, "delayed": 81.308788, "latest": 71.301058, "average": 48.463459, "improvement": 69.79447, "equal": 65.649122}, "exclusions": {"AAPL": 0.137919, "BA": 17.086526, "CAT": 8.631722, "CVX": 18.158717, "GE": 8.019764, "IBM": 14.536241, "INTC": 18.714786, "JNJ": 12.553145, "JPM": -1.963605, "KO": 17.086526, "MCD": 19.053417, "MMM": 12.553145, "MSFT": 3.413765, "PFE": 1.233454, "PG": 13.124574, "T": 5.339578, "UTX": 14.475178, "VZ": 17.086526, "WFC": -14.160826, "XOM": 14.150289}}, "10": {"benchmark": 81.688684, "rules": {"blend": 97.389772, "broad": 61.950787, "delayed": 80.337235, "latest": 70.149157, "average": 47.77485, "improvement": 68.332098, "equal": 65.190452}, "exclusions": {"AAPL": -1.050801, "BA": 15.701089, "CAT": 7.381955, "CVX": 16.746775, "GE": 6.697521, "IBM": 13.206929, "INTC": 17.305942, "JNJ": 11.199305, "JPM": -3.219251, "KO": 15.701089, "MCD": 17.613947, "MMM": 11.199305, "MSFT": 2.143269, "PFE": -0.011996, "PG": 11.740976, "T": 4.063047, "UTX": 13.068538, "VZ": 15.701089, "WFC": -15.348354, "XOM": 12.763127}}, "25": {"benchmark": 81.688684, "rules": {"blend": 95.329705, "broad": 60.601611, "delayed": 78.889455, "latest": 68.435907, "average": 46.747938, "improvement": 66.162014, "equal": 64.50485}, "exclusions": {"AAPL": -2.819343, "BA": 13.641022, "CAT": 5.522676, "CVX": 14.647407, "GE": 4.73142, "IBM": 11.229974, "INTC": 15.211264, "JNJ": 9.186221, "JPM": -5.086491, "KO": 13.641022, "MCD": 15.474184, "MMM": 9.186221, "MSFT": 0.253738, "PFE": -1.86419, "PG": 9.68405, "T": 2.164674, "UTX": 10.977575, "VZ": 13.641022, "WFC": -17.113659, "XOM": 10.70075}}}}</script>
+<script>
+const el=id=>document.getElementById(id), data=JSON.parse(el('results').textContent);
+const pct=x=>x.toFixed(2)+'%', pp=x=>(x>0?'+':'')+x.toFixed(2)+' pp';
+const labels={blend:'Five stocks',delayed:'Refresh later',broad:'Ten stocks',equal:'Equal weight',latest:'Latest yield',average:'Mean yield',improvement:'Improvement'};
+for(const ticker of Object.keys(data.primary['25'].exclusions).sort())el('issuer').add(new Option(ticker,ticker));
+el('issuer').value='WFC';
+function render(){
+ const r=data[el('source').value][el('fee').value], n=el('issuer').value, diff=r.exclusions[n];
+ el('net').textContent=pct(r.rules.blend);el('index').textContent=pct(r.benchmark);
+ el('gap').textContent=pp(r.rules.blend-r.benchmark);
+ el('bars').replaceChildren();
+ for(const [k,label] of Object.entries(labels)){
+  const row=document.createElement('div');row.className='row';
+  row.innerHTML='<span></span><div class="track"><div class="bar"></div></div><b></b>';
+  row.firstChild.textContent=label;row.lastChild.textContent=pct(r.rules[k]);
+  row.querySelector('.bar').style.width=r.rules[k]+'%';el('bars').append(row);
+ }
+ el('impact').textContent=pp(diff);el('impact').className=diff<0?'neg':'pos';
+ el('detail').textContent='Without '+n+', the portfolio returned '+pct(r.benchmark+diff)+', '+(diff<0?'below':'above')+' the index.';
+ const pairs=Object.entries(r.exclusions).sort((a,b)=>a[1]-b[1]);
+ const losses=pairs.filter(x=>x[1]<0).map(x=>x[0]);
+ el('count').textContent=losses.length+' of 20 exclusions erased the lead. The affected issuers were '+losses.join(', ')+'.';
+ el('all').replaceChildren(...pairs.map(([s,v])=>{const p=document.createElement('div');p.textContent=s+'   '+pp(v);return p}));
+}
+document.addEventListener('change',render);render();
+</script></html>

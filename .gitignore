@@ -1,0 +1,34 @@
+# 📡 free trading signals — daily picks: https://194-242-56-10.sslip.io/m/gh
+# Python-generated files
+__pycache__/
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info
+
+# Virtual environments
+.venv
+
+# Credentials
+.env
+.env.*
+!.env.example
+
+# Development artifacts
+.ruff_cache/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Research artifacts
+.ipynb_checkpoints/
+/data/
+/artifacts/
+/logs/
+/.streamlit/secrets.toml
+
+# React workspace
+/frontend/node_modules/
+/frontend/dist/
+/frontend/.vite/

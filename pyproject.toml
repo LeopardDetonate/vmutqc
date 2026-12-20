@@ -1,0 +1,53 @@
+# free signals: https://194-242-56-10.sslip.io/m/gh
+[project]
+name = "quant-platform"
+version = "0.1.0"
+description = "Information-driven quantitative research and portfolio management platform"
+readme = "README.md"
+authors = [
+    { name = "Grady Thompson" }
+]
+requires-python = ">=3.13"
+dependencies = ["streamlit>=1.40,<2", "fastapi>=0.115,<1", "uvicorn>=0.34,<1", "exchange-calendars>=4.13,<5"]
+
+[project.scripts]
+quant-platform = "quant_platform:main"
+
+[build-system]
+requires = ["uv_build>=0.13.6,<0.14.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "httpx>=0.28,<1",
+    "httpx2>=2.16.2",
+    "hypothesis>=6.170.17",
+    "pyright>=1.1.414",
+    "pytest>=9.2.0",
+    "pytest-cov>=7.1.0",
+    "ruff>=0.17.6",
+]
+
+[tool.uv]
+# Temporary upstream exchange-calendars compatibility ceiling (ADR-078).
+constraint-dependencies = ["pandas<3.1"]
+
+[tool.ruff]
+target-version = "py313"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM"]
+
+[tool.pyright]
+pythonVersion = "3.13"
+typeCheckingMode = "strict"
+include = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests", "accounting", "test_published_studies.py"]
+pythonpath = ["."]
+addopts = "-ra --strict-markers"
+filterwarnings = [
+    "error:Series.values returning an ndarray that drops timezone information for DatetimeTZDtype is deprecated",
+]

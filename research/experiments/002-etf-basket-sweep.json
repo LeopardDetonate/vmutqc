@@ -1,0 +1,15 @@
+{
+  "symbols": ["SPY", "VTI", "ITOT"],
+  "start": "2022-01-10",
+  "end": "2026-11-23",
+  "split": "2025-01-01",
+  "windows": [5, 20, 60],
+  "thresholds": [1.0, 1.5, 2.0],
+  "holds": [5, 10, 20],
+  "cost_bps": 5,
+  "hurdle": 0.05,
+  "min_samples": 10,
+  "weighted": true,
+  "reference_z": 1.5,
+  "reference_hold": 10
+}
